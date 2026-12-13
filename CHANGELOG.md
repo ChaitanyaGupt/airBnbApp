@@ -5,6 +5,19 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-13: Fixed two schema typos
+
+### Updated
+
+| What | Where | Why |
+|------|-------|-----|
+| `Booking.java` | `src/main/java/.../entity/Booking.java` | Renamed the `booking_guest` join column from `huest_id` to `guest_id` (typo). Database change: the column in `booking_guest` becomes `guest_id`. |
+| `BookingStatus.java` | `src/main/java/.../entity/enums/BookingStatus.java` | Renamed the enum value `RESERVERD` to `RESERVED` (typo). The value is stored as text in `booking.booking_status`, so it was fixed before any real bookings exist. Database change: the check constraint now allows `'RESERVED'`. |
+
+**Database note:** `ddl-auto = create-drop` rebuilds the tables on the next start, so no manual migration is needed. If you switch to `update` first, the old `huest_id` column and the old check constraint would remain, so restart once with `create-drop` before switching.
+
+---
+
 ## 2026-12-13: Claude must ask before pushing to GitHub
 
 ### Updated
@@ -34,7 +47,7 @@ Newest entries go at the top.
 
 ### Known issues (already there, not fixed yet)
 
-- `Booking.java` names the join column `huest_id`; it should be `guest_id`.
+- ~~`Booking.java` names the join column `huest_id`; it should be `guest_id`.~~ Fixed (see "Fixed two schema typos").
 - `Guest.user` has no `nullable = false`, so a guest can be saved without a user.
 
 ---
