@@ -5,6 +5,20 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-13: Claude must ask before pushing to GitHub
+
+### Updated
+
+| What | Where | Why |
+|------|-------|-----|
+| Claude Code permission rules (`permissions.ask`) | `C:\Users\chait\.claude\settings.json` (your user settings, not in this repo) | So Claude can never push to GitHub without your approval. Claude Code now shows a permission prompt before running `git push`, `gh pr create`, `gh pr merge`, `gh repo create` or `gh release create`, from either Bash or PowerShell. |
+
+**Why user settings:** the rule then applies whether Claude is opened from the outer or the inner `airBnbApp` folder, and in your other projects too. Because the file isn't in the repo, it never gets pushed.
+
+**Limits:** this only controls Claude. It doesn't stop you from running `git push` yourself, and it doesn't protect `main` on GitHub. Branch protection (see "Still to do" below) is still needed for that.
+
+---
+
 ## 2026-12-13: Payment timestamps and User → Guest link
 
 ### Updated
