@@ -5,6 +5,26 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-13: Payment timestamps and User → Guest link
+
+### Updated
+
+| What | Where | Why |
+|------|-------|-----|
+| `Payment.java` | `src/main/java/.../entity/Payment.java` | Added `createdAt` and `updatedAt`, which Hibernate fills in automatically (`@CreationTimestamp` / `@UpdateTimestamp`), so every payment records when it was made and last changed. This matches the timestamps already in `Booking`. Also removed two duplicate imports and tidied spacing. Adds columns `created_at` and `updated_at` to the `payment` table. |
+| `User.java` | `src/main/java/.../entity/User.java` | Added `@OneToMany(mappedBy = "user") Set<Guest> guests`, so you can get a user's saved guests from the user. No database change: `Guest` still owns the `user_id` column. |
+
+### Things to watch
+
+- `User` and `Guest` now point at each other. Don't return them directly as JSON from a controller (use DTOs or `@JsonIgnore`), and don't add Lombok `@Data`, `@ToString` or `@EqualsAndHashCode` to them. Either would cause an infinite loop.
+
+### Known issues (already there, not fixed yet)
+
+- `Booking.java` names the join column `huest_id`; it should be `guest_id`.
+- `Guest.user` has no `nullable = false`, so a guest can be saved without a user.
+
+---
+
 ## 2026-12-13: Branch workflow and automatic build checks
 
 ### Created
