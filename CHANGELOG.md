@@ -1,0 +1,66 @@
+# Changelog
+
+All changes made to this project and its setup, with the reason for each.
+Newest entries go at the top.
+
+---
+
+## 2026-12-13: Branch workflow and automatic build checks
+
+### Created
+
+| What | Where | Why |
+|------|-------|-----|
+| `CHANGELOG.md` | Project root, committed to `pre-main` | Keeps a readable record of every change and the reason behind it. |
+| GitHub Actions workflow `.github/workflows/build.yml` | `main` branch, commit `c364a21` | Builds the app and runs the tests on every push and pull request to `main` or `pre-main`, so broken code (including a badly resolved merge conflict) is caught before it reaches `main`. |
+| `pre-main` branch | Local and GitHub, created from `main` | A safety stage: work is merged and checked in `pre-main` first, and only goes to `main` through a pull request once the build passes. |
+
+#### What the workflow does
+
+1. Starts a temporary PostgreSQL 17 database. The Spring Boot test (`contextLoads`) needs a database to start. It uses a throwaway CI password, not your real one.
+2. Sets up Java 25 to match `pom.xml`.
+3. Makes `mvnw` executable. Git stored it without execute permission because it was committed from Windows.
+4. Runs `./mvnw -B verify`, which compiles the code and runs all tests.
+
+### Still to do (manual, on GitHub)
+
+- [ ] Add branch protection to `main`: require a pull request, require the `build` check to pass, and don't allow bypassing.
+- [ ] Optionally add the same protection to `pre-main`.
+
+**Why:** Without these rules on GitHub, nothing stops a direct `git push` to `main`. The branch and workflow alone don't enforce anything.
+
+---
+
+## 2026-12-13: Connected the project to GitHub
+
+### Created
+
+| What | Where | Why |
+|------|-------|-----|
+| First commit `f32bc57` "Initial commit: entities and project setup" | `main` branch | Saved the existing project (21 files: Maven setup, entities, enums, config, test) as the starting point in Git history. |
+| Remote `origin` → `https://github.com/ChaitanyaGupt/airBnbApp.git` | Local Git config | Links the local repository to the GitHub repository so code can be pushed. |
+| `main` branch on GitHub | GitHub | First push of the project. Local `main` now tracks `origin/main`. |
+
+### Updated
+
+| What | Where | Why |
+|------|-------|-----|
+| Git `user.name` and `user.email` | Global Git config on this computer | Git needs an author name and email to make any commit. |
+| `Inventory.java` | `src/main/java/.../entity/Inventory.java` | Your own edits, which were unstaged at the time. They were staged so the first commit included them. |
+
+### Checked (no change needed)
+
+| What | Result |
+|------|--------|
+| `application.properties` | The database password comes from the `${DB_PASSWORD}` environment variable, so no secret was pushed to GitHub. |
+
+### Deleted
+
+Nothing has been deleted.
+
+---
+
+## Notes
+
+- The Git repository is in the **inner** folder `C:\Users\chait\Downloads\airBnbApp\airBnbApp`. Run Git commands from there, not from the outer `airBnbApp` folder.
+- Before running the app locally, set the database password in your terminal: `$env:DB_PASSWORD = "your-postgres-password"`.
